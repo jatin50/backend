@@ -6,14 +6,17 @@ import express from "express";
 
 export const connectDB = async () => {
   try {
-    await mongoose.connect(`${process.env.MONGO_URI}/${DB_name}`);
+     const conn = await mongoose.connect(`${process.env.MONGO_URI}/${DB_name}`);
     app.on("error", (err) => {
       console.error("Server error:", err)
     //   throw err;
     })
     console.log("Connected to MongoDB");
-app.listen(process.env.PORT, () => {
-      console.log(`Server is running on port ${process.env.PORT}`);
+    app.listen(process.env.PORT, () => {
+        console.log(`Server is running on port ${process.env.PORT}\n${conn.connection.host}`);
+        // app.get("./", (req, res) => {
+        //   res.send("API is running....")
+        // })
   }) 
 }catch(error) {
     console.error("Error connecting to MongoDB:", error);
